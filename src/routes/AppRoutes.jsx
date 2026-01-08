@@ -5,6 +5,7 @@ import Result from "../pages/Result";
 import ProjectsPage from "../pages/admin/ProjectsPage";
 import AdminRoute from "./AdminRoutes";
 import AdminLogin from "../pages/admin/AdminLogin";
+import TasksPage from "../pages/admin/TasksPage";
 
 function AppRoutes(){
   return(
@@ -19,6 +20,7 @@ function AppRoutes(){
           element={
           <AdminRoute>
             <ProjectsPage />
+            <TasksPage />
           </AdminRoute>
           }
         />
