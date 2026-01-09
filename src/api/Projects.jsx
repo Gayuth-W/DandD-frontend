@@ -11,14 +11,14 @@ export async function fetchProjects(token) {
   return res.json();
 }
 
-export async function createProject(name, token) {
+export async function createProject(name, text, token) {
   const res = await fetch(`${API_URL}/projects`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({ name }),
+    body: JSON.stringify({ name, text }),
   });
 
   if (!res.ok) throw new Error("Failed to create project");

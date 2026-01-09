@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchTasks, createTask, updateTask, deleteTask } from "../../api/Tasks";
+import "./TasksPage.css";
 
 function TasksPage() {
   const token = localStorage.getItem("admin_token");
@@ -7,8 +8,8 @@ function TasksPage() {
   const [form, setForm] = useState({
     title: "",
     text: "",
-    score: 0,
-    stage: 1,
+    score: "",
+    stage: "",
     keywords: "",
     project_id: "",
     is_default: false,
@@ -77,15 +78,14 @@ function TasksPage() {
   };
 
   const submitEdit = async (taskId) => {
-
-const payload = {
-  title: editData.title || undefined,
-  text: editData.text || undefined,
-  score: editData.score !== "" ? Number(editData.score) : undefined,
-  stage: editData.stage !== "" ? Number(editData.stage) : undefined,
-  keywords: editData.keywords || undefined,
-  is_default: Boolean(editData.is_default),
-};
+    const payload = {
+      title: editData.title || undefined,
+      text: editData.text || undefined,
+      score: editData.score !== "" ? Number(editData.score) : undefined,
+      stage: editData.stage !== "" ? Number(editData.stage) : undefined,
+      keywords: editData.keywords || undefined,
+      is_default: Boolean(editData.is_default),
+    };
 
     console.log("Sending payload for PUT:", JSON.stringify(payload));
     console.log("PUT payload:", payload);
@@ -107,83 +107,186 @@ const payload = {
   };
 
   return (
-    <div style={{ padding: "2rem" }}>
-      <h2>Tasks</h2>
+    <div className="tasks-page">
+      <div className="tasks-container">
+        <h2 className="tasks-header">Tasks</h2>
 
-      <h3>Create Task</h3>
-      <input name="title" placeholder="Title" value={form.title} onChange={handleChange} />
-      <textarea name="text" placeholder="Text" value={form.text} onChange={handleChange} />
-      <input name="score" type="number" value={form.score} onChange={handleChange} />
-      <input name="stage" type="number" value={form.stage} onChange={handleChange} />
-      <input name="keywords" placeholder="Keywords" value={form.keywords} onChange={handleChange} />
-      <input name="project_id" type="number" placeholder="Project ID" value={form.project_id} onChange={handleChange} />
-      <label>
-        Default
-        <input name="is_default" type="checkbox" checked={form.is_default} onChange={handleChange} />
-      </label>
-      <button onClick={handleCreate}>Create</button>
+        <h3 className="section-title">Create Task</h3>
+        <div className="task-form-grid">
+          <input 
+            name="title" 
+            placeholder="Title" 
+            value={form.title} 
+            onChange={handleChange} 
+            className="task-input" 
+          />
+          <textarea 
+            name="text" 
+            placeholder="Text" 
+            value={form.text} 
+            onChange={handleChange} 
+            className="task-textarea" 
+          />
+          <input 
+            name="score" 
+            type="number" 
+            placeholder="Score"
+            value={form.score} 
+            onChange={handleChange} 
+            className="task-input" 
+          />
+          <input 
+            name="stage" 
+            type="number" 
+            placeholder="Stage"
+            value={form.stage} 
+            onChange={handleChange} 
+            className="task-input" 
+          />
+          <input 
+            name="keywords" 
+            placeholder="Keywords" 
+            value={form.keywords} 
+            onChange={handleChange} 
+            className="task-input" 
+          />
+          <input 
+            name="project_id" 
+            type="number" 
+            placeholder="Project ID" 
+            value={form.project_id} 
+            onChange={handleChange} 
+            className="task-input" 
+          />
+          <label className="task-checkbox-label">
+            <input 
+              name="is_default" 
+              type="checkbox" 
+              checked={form.is_default} 
+              onChange={handleChange} 
+              className="task-checkbox" 
+            />
+            <span className="task-checkbox-text">Default</span>
+          </label>
+          <button onClick={handleCreate} className="btn-create-task">
+            Create
+          </button>
+        </div>
 
-      <hr />
+        <hr className="tasks-divider" />
 
-      <h3>Existing Tasks</h3>
-      <ul>
-        {tasks.map((t) => (
-          <li key={t.id} style={{ marginBottom: "1rem" }}>
-            {editingTask === t.id ? (
-              <div style={{ border: "1px solid gray", padding: "0.5rem" }}>
-                <input
-                  name="title"
-                  value={editData.title}
-                  onChange={handleEditChange}
-                  placeholder="Title"
-                />
-                <textarea
-                  name="text"
-                  value={editData.text}
-                  onChange={handleEditChange}
-                  placeholder="Text"
-                />
-                <input
-                  name="score"
-                  type="number"
-                  value={editData.score}
-                  onChange={handleEditChange}
-                  placeholder="Score"
-                />
-                <input
-                  name="stage"
-                  type="number"
-                  value={editData.stage}
-                  onChange={handleEditChange}
-                  placeholder="Stage"
-                />
-                <input
-                  name="keywords"
-                  value={editData.keywords}
-                  onChange={handleEditChange}
-                  placeholder="Keywords"
-                />
-                <label>
-                  Default
+        <h3 className="section-title">Existing Tasks</h3>
+        <ul className="tasks-list">
+          {tasks.map((t) => (
+            <li key={t.id} className="task-item">
+              {editingTask === t.id ? (
+                <div className="task-edit-form">
                   <input
-                    name="is_default"
-                    type="checkbox"
-                    checked={editData.is_default}
+                    name="title"
+                    value={editData.title}
                     onChange={handleEditChange}
+                    placeholder="Title"
+                    className="task-edit-input"
                   />
-                </label>
-                <button onClick={() => submitEdit(t.id)}>Save</button>
-                <button onClick={() => setEditingTask(null)}>Cancel</button>
-              </div>
-            ) : (
-              <div>
-                <b>{t.title}</b> - Stage: {t.stage} - Score: {t.score} - Text: {t.text} - Keywords: {t.keywords} - Default: {t.is_default ? "Yes" : "No"}
-                <button onClick={() => handleDelete(t.id)}>Delete</button>
-              </div>
-            )}
-          </li>
+                  <textarea
+                    name="text"
+                    value={editData.text}
+                    onChange={handleEditChange}
+                    placeholder="Text"
+                    className="task-edit-textarea"
+                  />
+                  <input
+                    name="score"
+                    type="number"
+                    value={editData.score}
+                    onChange={handleEditChange}
+                    placeholder="Score"
+                    className="task-edit-input"
+                  />
+                  <input
+                    name="stage"
+                    type="number"
+                    value={editData.stage}
+                    onChange={handleEditChange}
+                    placeholder="Stage"
+                    className="task-edit-input"
+                  />
+                  <input
+                    name="keywords"
+                    value={editData.keywords}
+                    onChange={handleEditChange}
+                    placeholder="Keywords"
+                    className="task-edit-input"
+                  />
+                  <label className="task-checkbox-label">
+                    <input
+                      name="is_default"
+                      type="checkbox"
+                      checked={editData.is_default}
+                      onChange={handleEditChange}
+                      className="task-checkbox"
+                    />
+                    <span className="task-checkbox-text">Default</span>
+                  </label>
+                  <div className="task-edit-actions">
+                    <button onClick={() => submitEdit(t.id)} className="btn-save">
+                      Save
+                    </button>
+                    <button onClick={() => setEditingTask(null)} className="btn-cancel">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              ) : (
+<div className="task-view">
+  <div className="task-details">
+    <span className="task-title">{t.title}</span>
+    
+    {t.text && (
+      <div className="task-text-content">
+        {t.text}
+      </div>
+    )}
+    
+    <div className="task-meta">
+      <div className="task-meta-item">
+        <span className="task-meta-label">Stage</span>
+        <span className="task-meta-value">{t.stage}</span>
+      </div>
+      <div className="task-meta-item">
+        <span className="task-meta-label">Score</span>
+        <span className="task-meta-value">{t.score}</span>
+      </div>
+      <div className="task-meta-item">
+        <span className="task-meta-label">Status</span>
+        {t.is_default ? (
+          <span className="task-default-badge">Default</span>
+        ) : (
+          <span className="task-meta-value">Custom</span>
+        )}
+      </div>
+    </div>
+    
+    {t.keywords && (
+      <div className="task-keywords">
+        {t.keywords.split(',').map((keyword, idx) => (
+          <span key={idx} className="task-keyword-tag">
+            {keyword.trim()}
+          </span>
         ))}
-      </ul>
+      </div>
+    )}
+  </div>
+  
+  <button onClick={() => handleDelete(t.id)} className="btn-delete">
+    Delete
+  </button>
+</div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

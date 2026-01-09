@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./AdminLogin.css";
 
 const API_URL = "http://localhost:8000";
 
@@ -41,29 +42,35 @@ function AdminLogin() {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "4rem auto" }}>
-      <h2>Admin Login</h2>
+    <div className="login-page">
+      <div className="login-container">
+        <h2 className="login-header">Admin Login</h2>
 
-      <form onSubmit={handleLogin}>
-        <input
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          required
-        />
+        <form onSubmit={handleLogin} className="login-form">
+          <input
+            className="login-input"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+          <input
+            type="password"
+            className="login-input"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
+          {error && <p className="login-error">{error}</p>}
 
-        <button type="submit">Login</button>
-      </form>
+          <button type="submit" className="login-button">
+            Login
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
