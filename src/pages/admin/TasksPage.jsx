@@ -68,18 +68,6 @@ function TasksPage() {
     loadTasks();
   };
 
-  const startEdit = (task) => {
-    setEditingTask(task.id);
-    setEditData({
-      title: task.title,
-      text: task.text,
-      score: task.score,
-      stage: task.stage,
-      keywords: task.keywords || "",
-      is_default: task.is_default || false,
-    });
-  };
-
   const handleEditChange = (e) => {
     const { name, value, type, checked } = e.target;
     setEditData({
@@ -190,7 +178,6 @@ const payload = {
             ) : (
               <div>
                 <b>{t.title}</b> - Stage: {t.stage} - Score: {t.score} - Text: {t.text} - Keywords: {t.keywords} - Default: {t.is_default ? "Yes" : "No"}
-                <button onClick={() => startEdit(t)}>Edit</button>
                 <button onClick={() => handleDelete(t.id)}>Delete</button>
               </div>
             )}
